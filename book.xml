@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<library>
+    <book id="b001">
+        <title>Journey to the West</title>
+        <author>Wu Chengen</author>
+        <price>12.99</price>
+    </book>
+    <book id="b002">
+        <title>Dream of the Red Chamber</title>
+        <author>Cao Xueqin</author>
+        <price>14.50</price>
+    </book>
+    <book id="b003">
+        <title>Water Margin</title>
+        <author>Shi Naian</author>
+        <price>10.75</price>
+    </book>
+    <book id="b004">
+        <title>Romance of the Three Kingdoms</title>
+        <author>Luo Guanzhong</author>
+        <price>9.99</price>
+    </book>
+    <book id="b005">
+        <title>The Hobbit</title>
+        <author>J.R.R. Tolkien</author>
+        <price>15.25</price>
+    </book>
+</library>

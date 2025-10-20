@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profiles</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f0f2f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .user-card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .user-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        .avatar {
+            width: 40px;
+            height: 40px;
+            background: #3498db;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+        .user-info h3 {
+            margin: 0;
+            color: #2c3e50;
+        }
+        .user-info p {
+            margin: 5px 0 0 0;
+            color: #666;
+            font-size: 14px;
+        }
+        .details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            font-size: 14px;
+        }
+        .detail-item {
+            margin: 5px 0;
+        }
+        .label {
+            color: #666;
+            margin-right: 5px;
+        }
+        .badge {
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 12px;
+        }
+        .subscribed {
+            background: #d4edda;
+            color: #155724;
+        }
+        .not-subscribed {
+            background: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>User Profiles</h1>
+        <div id="users-container"></div>
+    </div>
+    <script>
+        const users = [
+            {
+                firstName: "John",
+                lastName: "Smith",
+                email: "john.smith@example.com",
+                dateOfBirth: "1990-05-15",
+                address: {
+                    street: "123 Main St",
+                    city: "New York",
+                    state: "NY",
+                    zipCode: "10001"
+                },
+                preferences: {
+                    theme: "Dark",
+                    language: "English",
+                    notifications: true,
+                    newsletter: true
+                }
+            },
+            {
+                firstName: "Sarah",
+                lastName: "Johnson",
+                email: "sarah.johnson@example.com",
+                dateOfBirth: "1985-11-22",
+                address: {
+                    street: "456 Oak Ave",
+                    city: "Los Angeles",
+                    state: "CA",
+                    zipCode: "90210"
+                },
+                preferences: {
+                    theme: "Light",
+                    language: "Spanish",
+                    notifications: false,
+                    newsletter: false
+                }
+            },
+            {
+                firstName: "Michael",
+                lastName: "Brown",
+                email: "michael.brown@example.com",
+                dateOfBirth: "1993-08-30",
+                address: {
+                    street: "789 Pine Rd",
+                    city: "Chicago",
+                    state: "IL",
+                    zipCode: "60601"
+                },
+                preferences: {
+                    theme: "Auto",
+                    language: "English",
+                    notifications: true,
+                    newsletter: true
+                }
+            }
+        ];
+        function displayUsers() {
+            const container = document.getElementById('users-container');
+            users.forEach(user => {
+                const fullName = user.firstName + " " + user.lastName;
+                const initials = user.firstName[0] + user.lastName[0];
+                const age = new Date().getFullYear() - new Date(user.dateOfBirth).getFullYear();
+                
+                const card = document.createElement('div');
+                card.className = 'user-card';
+                card.innerHTML = `
+                    <div class="user-header">
+                        <div class="avatar">${initials}</div>
+                        <div class="user-info">
+                            <h3>${fullName}</h3>
+                            <p>${user.email}</p>
+                        </div>
+                    </div>
+                    <div class="details">
+                        <div class="detail-item">
+                            <span class="label">Age:</span>${age} years
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">City:</span>${user.address.city}
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">Theme:</span>${user.preferences.theme}
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">Language:</span>${user.preferences.language}
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">Notifications:</span>${user.preferences.notifications ? 'Enabled' : 'Disabled'}
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">Newsletter:</span>
+                            <span class="badge ${user.preferences.newsletter ? 'subscribed' : 'not-subscribed'}">
+                                ${user.preferences.newsletter ? 'Subscribed' : 'Not Subscribed'}
+                            </span>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+        displayUsers();
+    </script>
+</body>
+</html>
